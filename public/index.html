@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BIGhub | Controle Diário</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         TELA DE LOGIN
+         ======================================== -->
+    <section id="login" class="panel login">
+
+        <h1>Controle Diário</h1>
+        <p class="sub">Entre com sua conta</p>
+
+        <form id="loginForm">
+
+            <label>
+                E-mail
+                <input id="email" type="email" required>
+            </label>
+
+            <label>
+                Senha
+                <input id="password" type="password" required>
+            </label>
+
+            <div style="display: flex; justify-content: center; width: 100%;">
+                <button class="primary" type="submit">
+                    Entrar
+                </button>
+            </div>
+
+            <p id="loginError" class="error"></p>
+
+        </form>
+
+        <!-- RECUPERAÇÃO DE SENHA -->
+        <div class="forgot-password" style="display: flex; justify-content: center;">
+            <button type="button" id="forgotPassword" class="ghost">
+                Esqueci minha senha
+            </button>
+        </div>
+
+        <!-- JANELA DE RECUPERAÇÃO DE SENHA -->
+        <dialog id="resetModal">
+
+            <h2>Recuperar senha</h2>
+
+            <p>Informe seu e-mail cadastrado.</p>
+
+            <form id="resetForm">
+
+                <label>
+                    E-mail
+                    <input type="email" id="resetEmail" required>
+                </label>
+
+                <p id="resetMessage"></p>
+
+                <div style="display: flex; justify-content: center; gap: 10px;">
+                    <button type="button" id="cancelReset" class="ghost">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="primary">
+                        Enviar link
+                    </button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </section>
+
+    <!-- ========================================
+         SISTEMA
+         ======================================== -->
+    <div class="app hidden" id="app">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="logo">BIG</div>
+                <div>
+                    <div class="brand-name">Controle Diário</div>
+                    <div class="brand-sub">Gestão de produtividade</div>
+                </div>
+            </div>
+
+            <div class="nav-label">Menu principal</div>
+
+            <div class="navs">
+                <button class="nav active" data-page="dashboard">
+                    <span class="ico">▦</span> Dashboard
+                </button>
+
+                <button class="nav" data-page="chamados">
+                    <span class="ico">▤</span> Chamados
+                </button>
+
+                <button class="nav" data-page="historico">
+                    <span class="ico">◷</span> Histórico
+                </button>
+
+                <button class="nav" data-page="relatorios">
+                    <span class="ico">▥</span> Relatórios
+                </button>
+            </div>
+
+            <button class="nav hidden" id="usersNav" data-page="usuarios">
+                Usuários
+            </button>
+
+            <button class="nav" id="logout">Sair</button>
+
+            <div class="sidebar-foot">
+                BIGhub · Controle interno<br>
+                Dados sincronizados no Firebase
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="main">
+
+            <div class="topbar">
+
+                <div class="top-title" id="topTitle">Dashboard</div>
+
+                <div class="top-right">
+                    <span id="who"></span>
+                    <span id="todayLabel"></span>
+                    <div class="avatar" id="avatar">B</div>
+                </div>
+
+            </div>
+
+            <main class="content">
+
+                <!-- FILTRO DE USUÁRIOS (ADMIN) -->
+                <div id="scopeBox" class="panel hidden" style="margin-bottom: 16px;">
+                    <label>
+                        Visualizar dados de
+                        <select id="scope"></select>
+                    </label>
+                </div>
+
+                <!-- ========================================
+                     DASHBOARD
+                     ======================================== -->
+                <section id="page-dashboard">
+
+                    <div class="page-head">
+
+                        <div>
+                            <h1>Dashboard</h1>
+                            <p class="sub">
+                                Acompanhe a produtividade e os atendimentos registrados.
+                            </p>
+                        </div>
+
+                        <div class="date-control">
+                            <div class="field">
+                                <label for="dashDate">Data selecionada</label>
+                                <input type="date" id="dashDate">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="cards" id="metrics"></div>
+
+                    <div class="dashboard-grid">
+
+                        <div class="panel">
+                            <div class="panel-head">
+                                <h2>Atividades por categoria</h2>
+                                <span class="muted" id="chartDate"></span>
+                            </div>
+
+                            <div id="bars"></div>
+                        </div>
+
+                        <div class="panel">
+
+                            <div class="panel-head">
+                                <h2>Resumo do dia</h2>
+                            </div>
+
+                            <div class="today-total">
+                                <span>Total de atividades</span>
+                                <strong id="dashTotal">0</strong>
+                                <small id="dashOperator">
+                                    Responsável não informado
+                                </small>
+                            </div>
+
+                            <div class="mini-stats">
+
+                                <div class="mini">
+                                    <span>Mensagens HD</span>
+                                    <strong id="miniHd">0</strong>
+                                </div>
+
+                                <div class="mini">
+                                    <span>Mensagens Slack</span>
+                                    <strong id="miniSlack">0</strong>
+                                </div>
+
+                                <div class="mini">
+                                    <span>Cancelamentos</span>
+                                    <strong id="miniCancel">0</strong>
+                                </div>
+
+                                <div class="mini">
+                                    <span>Garantias</span>
+                                    <strong id="miniWarranty">0</strong>
+                                </div>
+
+                            </div>
+
+                            <button class="primary" style="width: 100%; margin-top: 14px;" data-goto="chamados">
+                                Registrar atividades
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel section-gap">
+
+                        <div class="panel-head">
+                            <h2>Últimos registros</h2>
+
+                            <button class="ghost" data-goto="historico">
+                                Ver histórico completo
+                            </button>
+                        </div>
+
+                        <div id="recent"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- ========================================
+                     CHAMADOS
+                     ======================================== -->
+                <section id="page-chamados" class="hidden">
+
+                    <div class="page-head">
+
+                        <div>
+                            <h1>Registro de chamados</h1>
+                            <p class="sub">
+                                Atualize os contadores do dia.
+                            </p>
+                        </div>
+
+                        <div class="field date-field">
+                            <label for="workDate">Data do registro</label>
+                            <input type="date" id="workDate">
+                        </div>
+
+                    </div>
+
+                    <div class="operator-box hidden">
+
+                        <div class="field">
+                            <label for="operator">
+                                Nome de quem está realizando o processo
+                            </label>
+
+                            <input type="text" id="operator" placeholder="Digite o nome do colaborador">
+                        </div>
+
+                        <button class="primary" id="saveOperator">
+                            Salvar responsável
+                        </button>
+
+                    </div>
+
+                    <div class="cards" id="workMetrics"></div>
+                    <div class="activity-grid" id="activityCards"></div>
+
+                    <div class="actions" style="display: flex; gap: 9px; margin-top: 16px; flex-wrap: wrap;">
+
+                        <button class="ghost" id="zeroDay">
+                            Zerar contadores deste dia
+                        </button>
+
+                        <button class="ghost" id="backToday">
+                            Voltar para hoje
+                        </button>
+
+                    </div>
+
+                    <p class="muted" style="font-size: 11px; margin-top: 14px;">
+                        As alterações são sincronizadas com o Firebase.
+                    </p>
+
+                </section>
+
+                <!-- ========================================
+                     HISTÓRICO
+                     ======================================== -->
+                <section id="page-historico" class="hidden">
+
+                    <div class="page-head">
+
+                        <div>
+                            <h1>Histórico</h1>
+                            <p class="sub">
+                                Consulte os registros anteriores por data e responsável.
+                            </p>
+                        </div>
+
+                        <button class="ghost" id="exportHistory">
+                            Exportar histórico CSV
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+                        <div id="historyTable"></div>
+                    </div>
+
+                </section>
+
+                <!-- ========================================
+                     RELATÓRIOS
+                     ======================================== -->
+                <section id="page-relatorios" class="hidden">
+
+                    <div class="page-head">
+
+                        <div>
+                            <h1>Relatórios</h1>
+                            <p class="sub">
+                                Resumo consolidado dos registros salvos.
+                            </p>
+                        </div>
+
+                        <button class="ghost" id="exportReport">
+                            Exportar relatório CSV
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-head">
+
+                            <h2>Período do relatório</h2>
+
+                            <div class="report-filter">
+                                <div class="field">
+
+                                    <label for="period">Visualização</label>
+
+                                    <select id="period">
+                                        <option value="month">Este mês</option>
+                                        <option value="all">Todo o histórico</option>
+                                    </select>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="cards" id="reportMetrics"></div>
+                        <div id="reportBars"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- ========================================
+                     USUÁRIOS
+                     ======================================== -->
+                <section id="page-usuarios" class="hidden">
+
+                    <div class="panel">
+
+                        <h1>Gerenciar usuários</h1>
+
+                        <form id="createUser">
+
+                            <p>
+                                <label>
+                                    Nome
+                                    <input id="newName" required>
+                                </label>
+                            </p>
+
+                            <p>
+                                <label>
+                                    E-mail
+                                    <input id="newEmail" type="email" required>
+                                </label>
+                            </p>
+
+                            <p>
+                                <label>
+                                    Senha inicial (mínimo 6 caracteres)
+                                    <input id="newPassword" type="password" minlength="6" required>
+                                </label>
+                            </p>
+
+                            <button class="primary">Cadastrar usuário</button>
+
+                        </form>
+
+                        <p id="userMessage"></p>
+                        <div id="userList"></div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- AVISO DE SALVAMENTO -->
+    <div class="toast" id="toast">Registro salvo</div>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

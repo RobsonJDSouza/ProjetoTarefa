@@ -1,0 +1,985 @@
+/* ========================================
+   VARIÁVEIS
+======================================== */
+
+:root {
+    --red: #bd242b;
+    --red-dark: #991c22;
+    --red-soft: #fff0f0;
+    --ink: #202637;
+    --muted: #788092;
+    --bg: #f5f6f8;
+    --line: #e8eaf0;
+    --white: #fff;
+    --green: #18845d;
+    --shadow: 0 8px 26px rgba(28, 35, 52, .06);
+}
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.45 Inter, Segoe UI, Arial, sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ========================================
+   ESTRUTURA DO SISTEMA
+======================================== */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ========================================
+   MENU LATERAL
+======================================== */
+
+.sidebar {
+    width: 248px;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 3px 9px 25px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -1px;
+}
+
+.brand-name {
+    font-weight: 750;
+    font-size: 16px;
+}
+
+.brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+}
+
+.nav-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: #a0a6b2;
+    font-weight: 750;
+    padding: 0 12px;
+    margin: 5px 0 9px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #626b7c;
+    text-align: left;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 2px 0;
+    font-weight: 600;
+}
+
+.nav .ico {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav:hover {
+    background: #faf1f1;
+    color: var(--red);
+}
+
+.nav.active {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+.sidebar-foot {
+    margin-top: auto;
+    padding: 14px 11px 0;
+    border-top: 1px solid var(--line);
+    color: #9aa1ad;
+    font-size: 11px;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL
+======================================== */
+
+.main {
+    min-width: 0;
+    flex: 1;
+}
+
+.topbar {
+    height: 68px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+.top-title {
+    font-weight: 700;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f7dfe0;
+    color: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.content {
+    max-width: 1250px;
+    padding: 28px 32px 50px;
+    margin: auto;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 23px;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   TÍTULOS E TEXTOS
+======================================== */
+
+h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -.5px;
+}
+
+.sub {
+    color: var(--muted);
+    margin: 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ========================================
+   CAMPOS E FORMULÁRIOS
+======================================== */
+
+.date-control {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.field label {
+    display: block;
+    color: #70798a;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+input[type=date],
+input[type=text] {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: var(--ink);
+    outline: none;
+}
+
+input[type=password],
+input[type=email],
+select {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+input:focus {
+    border-color: #d77b80;
+    box-shadow: 0 0 0 3px #bd242b12;
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.card,
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.metric {
+    padding: 17px 18px;
+}
+
+.metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.metric-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--red-soft);
+    color: var(--red);
+    font-size: 17px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 11px;
+    letter-spacing: -.6px;
+}
+
+.metric small {
+    color: #9299a6;
+    font-size: 11px;
+}
+
+/* ========================================
+   PAINÉIS
+======================================== */
+
+.panel {
+    padding: 20px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.panel h2 {
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 16px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 30px;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+.track {
+    height: 9px;
+    border-radius: 99px;
+    background: #f0f1f4;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 99px;
+    min-width: 0;
+}
+
+.today-total {
+    background: linear-gradient(135deg, #b51f27, #d84a50);
+    color: #fff;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.today-total span {
+    font-size: 12px;
+    opacity: .85;
+}
+
+.today-total strong {
+    display: block;
+    font-size: 34px;
+    margin: 4px 0;
+}
+
+.today-total small {
+    opacity: .85;
+}
+
+/* ========================================
+   ESTATÍSTICAS
+======================================== */
+
+.mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mini {
+    background: #fafafb;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.mini span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.mini strong {
+    font-size: 19px;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.primary {
+    border: 0;
+    background: var(--red);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.primary:hover {
+    background: var(--red-dark);
+}
+
+.ghost {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #596274;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-weight: 650;
+}
+
+.ghost:hover {
+    background: #fafafa;
+}
+
+/* ========================================
+   ATIVIDADES
+======================================== */
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.activity {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+}
+
+.activity h3 {
+    font-size: 13px;
+    margin: 0;
+    color: #485164;
+}
+
+.activity-count {
+    font-size: 29px;
+    font-weight: 780;
+    margin: 12px 0;
+}
+
+.stepper {
+    display: flex;
+    gap: 8px;
+}
+
+.stepper button {
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-weight: 750;
+}
+
+.minus {
+    background: #f0f1f4;
+    color: #5d6675;
+}
+
+.plus {
+    background: var(--red);
+    color: #fff;
+    flex: 1;
+}
+
+/* ========================================
+   RESPONSÁVEL
+======================================== */
+
+.operator-box {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 14px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.operator-box .field {
+    flex: 1;
+    min-width: 220px;
+}
+
+.operator-box input {
+    width: 100%;
+}
+
+/* ========================================
+   TABELAS
+======================================== */
+
+.table-wrap {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+}
+
+th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: #8b92a0;
+    background: #fafbfc;
+}
+
+td strong {
+    font-weight: 700;
+}
+
+.table-action {
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 7px;
+    padding: 6px 9px;
+    color: #5c6574;
+    font-size: 11px;
+}
+
+/* ========================================
+   CLASSES AUXILIARES
+======================================== */
+
+.empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-gap {
+    margin-top: 17px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   RELATÓRIOS
+======================================== */
+
+.report-filter {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.report-filter select {
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+}
+
+/* ========================================
+   NOTIFICAÇÕES
+======================================== */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 22px;
+    background: #263044;
+    color: #fff;
+    padding: 11px 15px;
+    border-radius: 9px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .2s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   TELA DE LOGIN
+======================================== */
+
+.login {
+    max-width: 420px;
+    margin: 10vh auto 0;
+    padding: 25px;
+}
+
+.login input {
+    width: 100%;
+    margin: 8px 0 16px;
+}
+
+.error {
+    color: #a11;
+}
+
+/* ========================================
+   BOTÃO ENTRAR CENTRALIZADO
+======================================== */
+
+.login-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.login-actions .primary {
+    min-width: 140px;
+}
+
+/* ========================================
+   ESQUECI MINHA SENHA
+======================================== */
+
+.forgot-password {
+    max-width: 420px;
+    text-align: center;
+    margin: 15px auto;
+}
+
+#forgotPassword {
+    background: transparent;
+    border: none;
+    color: var(--red);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#forgotPassword:hover {
+    color: var(--red-dark);
+}
+
+#resetMessage {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* ========================================
+   RESPONSIVIDADE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 205px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        padding: 23px 20px;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULAR
+======================================== */
+
+@media (max-width: 650px) {
+
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+        display: block;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+        padding: 0 5px 10px;
+        margin-bottom: 10px;
+        border: 0;
+    }
+
+    .nav-label,
+    .sidebar-foot {
+        display: none;
+    }
+
+    .navs {
+        display: flex;
+        gap: 5px;
+        overflow: auto;
+    }
+
+    .nav {
+        width: auto;
+        white-space: nowrap;
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        height: 52px;
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 20px 14px;
+    }
+
+    .cards {
+        gap: 9px;
+    }
+
+    .metric {
+        padding: 13px;
+    }
+
+    .metric strong {
+        font-size: 23px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bar-row {
+        grid-template-columns: 125px 1fr 24px;
+        gap: 8px;
+    }
+
+    .page-head {
+        align-items: flex-start;
+    }
+
+    .login {
+        width: calc(100% - 32px);
+    }
+}
+/* ========================================
+   AJUSTE VISUAL DO LOGIN
+======================================== */
+
+.login {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 10vh auto 0;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.login input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.login-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.login-actions .primary {
+    display: block;
+    min-width: 150px;
+    padding: 12px 24px;
+    margin: 0 auto;
+}
+
+.forgot-password {
+    display: block;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 15px auto;
+    text-align: center;
+}
+
+#forgotPassword {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: var(--red);
+    text-decoration: underline;
+    font-weight: 600;
+    cursor: pointer;
+}
+.login h1,
+.login .sub {
+    text-align: center;
+}
+.login-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.forgot-password {
+    width: 100%;
+    max-width: 420px;
+    margin: 15px auto;
+    text-align: center;
+}
+
+#forgotPassword {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: var(--red);
+    text-decoration: underline;
+    cursor: pointer;
+}
+/* ========================================
+   TELA DE CHAMADOS
+   ======================================== */
+
+#activityCards > * {
+    text-align: center;
+    border-top: 4px solid #be242c;
+    border-radius: 14px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+#activityCards > *:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .09);
+}
+
+/* botões lado a lado, do mesmo tamanho */
+#activityCards :has(> button) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#activityCards :has(> button) > :not(button) {
+    grid-column: 1 / -1;
+}
+
+#activityCards button {
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter .15s, transform .1s;
+}
+
+/* botão de menos */
+#activityCards button:first-of-type {
+    background: #fff;
+    color: #be242c;
+    border: 2px solid #be242c;
+    font-size: 22px;
+}
+
+#activityCards button:hover {
+    filter: brightness(.93);
+}
+
+#activityCards button:active {
+    transform: scale(.96);
+}
+
+/* ========================================
+   OLHINHO DA SENHA
+   ======================================== */
+.senha-box {
+    position: relative;
+}
+
+.senha-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 48px;
+}
+
+.senha-box .olho {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    padding: 4px;
+    font-size: 18px;
+    cursor: pointer;
+}
+/* ========================================
+   CHAMADOS: BOTÕES MENORES
+   ======================================== */
+#activityCards :has(> button) {
+    grid-template-columns: repeat(2, 120px);
+    justify-content: center;
+    gap: 8px;
+}
+
+#activityCards button {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+#activityCards button:first-of-type {
+    font-size: 18px;
+}
